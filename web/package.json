@@ -1,0 +1,32 @@
+{
+	"name": "verification-checklist",
+	"version": "1.0.0",
+	"scripts": {
+		"test": "node --test server/api.test.ts && playwright test",
+		"dev": "concurrently -k \"node --watch server/start.ts\" \"vite\"",
+		"build": "tsc --noEmit && vite build",
+		"check": "biome check . && npm run build && npm test",
+		"start": "node server/start.ts --serve-ui"
+	},
+	"type": "module",
+	"private": true,
+	"dependencies": {
+		"@fastify/static": "^11.0.0",
+		"fastify": "^5.12.8",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@playwright/test": "^1.65.2",
+		"@types/node": "^24.19.4",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"concurrently": "^10.1.0",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2"
+	},
+	"engines": {
+		"node": "24.x"
+	}
+}

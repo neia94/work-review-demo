@@ -1,0 +1,13 @@
+{
+	"files": {
+		"includes": [
+			"src/**",
+			"tests/**",
+			"*.ts",
+			"*.json",
+			"!package-lock.json",
+			"server/**"
+		]
+	},
+	"assist": { "enabled": false }
+}
