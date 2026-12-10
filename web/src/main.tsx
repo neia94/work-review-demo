@@ -1,3 +1,4 @@
+import { Board } from "./Board";
 import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
@@ -64,4 +65,7 @@ function Checklist() {
 	);
 }
 const root = document.getElementById("root");
-if (root) createRoot(root).render(<Checklist />);
+if (root)
+	createRoot(root).render(
+		location.search === "?checklist" ? <Checklist /> : <Board />,
+	);

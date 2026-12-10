@@ -1,0 +1,93 @@
+main.board {
+	max-width: 75rem;
+	margin: 2rem auto;
+}
+.board header {
+	border-bottom: 2px solid #305240;
+}
+.layout {
+	display: grid;
+	grid-template-columns: minmax(15rem, 1fr) 2fr;
+	gap: 2rem;
+	padding-top: 1rem;
+}
+.board article,
+.board aside {
+	min-width: 0;
+}
+.board label {
+	display: block;
+	padding: 0.6rem 0;
+	border: 0;
+}
+.board input:not([type="checkbox"]),
+.board textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	margin: 0.3rem 0;
+	padding: 0.65rem;
+	border: 1px solid #a5b4aa;
+	border-radius: 5px;
+	font: inherit;
+	background: #fff;
+}
+.board textarea {
+	min-height: 4rem;
+}
+.board button {
+	background: #274c3b;
+	color: white;
+	border: 0;
+	border-radius: 5px;
+	padding: 0.65rem 0.95rem;
+	margin: 0.25rem 0.35rem 0.25rem 0;
+	cursor: pointer;
+}
+.board button:disabled {
+	opacity: 0.55;
+}
+.board .card {
+	display: grid;
+	width: 100%;
+	text-align: left;
+	gap: 0.35rem;
+	background: #e6ece5;
+	color: #183627;
+}
+.board fieldset {
+	min-width: 0;
+	border: 1px solid #c7cfc4;
+	padding: 1.2rem;
+}
+.board h3 {
+	margin: 1.5rem 0 0.4rem;
+}
+.fields {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 1rem;
+}
+.board pre,
+.board blockquote {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.criterion {
+	padding: 0.5rem 1rem;
+	background: #ebece3;
+	margin: 0.75rem 0;
+}
+.board footer {
+	margin-top: 1rem;
+}
+@media (max-width: 680px) {
+	.layout,
+	.fields {
+		grid-template-columns: 1fr;
+	}
+	.board {
+		padding: 1rem;
+	}
+}

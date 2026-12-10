@@ -1,0 +1,23 @@
+import { test, expect } from "@playwright/test";
+test("업무 등록부터 검토와 완료 보고까지 보존한다", async ({ page }) => {
+	await page.goto("/");
+	await page.getByLabel("요청 원문").fill("재접수 링크 수정");
+	await page.getByText("업무 초안 만들기").click();
+	await page.getByRole("button", { name: "저장", exact: true }).click();
+	await page.getByText("진행 중 단계로 이동").click();
+	await page.getByText("검토 단계로 이동").click();
+	await expect(page.getByRole("status")).toContainText("필요합니다");
+	await page.getByLabel("무엇을 했나요?").fill("링크 수정");
+	await page.getByLabel("왜 그렇게 했나요?").fill("고객 재접수 복구");
+	await page.getByLabel("실제 결과").fill("주문에 이미지 저장");
+	await page.getByLabel("근거 링크 또는 실행 기록").fill("시연 주문 확인");
+	await page.getByLabel("통과 확인").check();
+	await page.getByLabel("검토자").fill("검토 직원");
+	await page.getByText("검토 단계로 이동").click();
+	await page.getByText("완료 단계로 이동").click();
+	await expect(page.locator("legend")).toHaveText("완료");
+	await page.reload();
+	await page.getByRole("button", { name: /재접수 링크 수정/ }).click();
+	await expect(page.locator("legend")).toHaveText("완료");
+	await expect(page.getByLabel("실제 결과")).toHaveValue("주문에 이미지 저장");
+});

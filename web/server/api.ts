@@ -1,3 +1,4 @@
+import { workRoutes } from "./work.ts";
 import { DatabaseSync } from "node:sqlite";
 import Fastify from "fastify";
 import { checks } from "../src/checks.ts";
@@ -7,6 +8,7 @@ export function createApi(path: string) {
 		ajv: { customOptions: { coerceTypes: false, removeAdditional: false } },
 	});
 	const db = new DatabaseSync(path);
+	workRoutes(app, db);
 	db.exec("CREATE TABLE IF NOT EXISTS completed (id TEXT PRIMARY KEY)");
 	app.addHook("onClose", async () => db.close());
 	const read = db.prepare("SELECT id FROM completed ORDER BY id");

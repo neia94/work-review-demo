@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 test("사용자가 검증 항목을 완료하고 취소한다", async ({ page }) => {
-	await page.goto("/");
+	await page.goto("/?checklist");
 	const status = page.getByRole("status");
 	await expect(status).toHaveText("0 / 3 완료");
 	const boxes = await page.getByRole("checkbox").all();
